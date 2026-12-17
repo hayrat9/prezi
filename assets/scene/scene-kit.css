@@ -1,0 +1,42 @@
+/* Общий стиль для страниц, собранных tools/scene-to-impress.mjs из scene.json. Модель сцены — черновик B, рендер — наш (impress.js). */
+@font-face{font-family:"RobotoLocal";src:url("assets/Roboto-Variable.ttf") format("truetype");font-weight:100 900;font-stretch:75% 100%}
+:root{--bg:#f4f3ef;--fg:#20262e;--accent:#d85b30}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"RobotoLocal",system-ui,sans-serif;color:var(--fg);background:var(--bg)}
+.fallback-message{display:none}
+.impress-not-supported .fallback-message{display:block;padding:2em}
+.impress-not-supported .frame{display:none}
+.step{pointer-events:none}
+/* плоский контекст: иначе при opacity<1 у родителя его текст может рисоваться поверх дочернего кадра (3D-сортировка impress) */
+#impress,#impress>div{transform-style:flat !important}
+/* мир: кадры лежат в мировых координатах (left/top/width/height в px заданы генератором) */
+.frame{position:absolute;border-radius:calc(var(--fh)*.04);background:color-mix(in srgb,var(--fg) 6%,var(--bg));
+ box-shadow:0 0 0 calc(var(--fh)*.006) color-mix(in srgb,var(--fg) 18%,transparent);transition:opacity .8s;opacity:.55;overflow:hidden}
+.frame.kind-overview{background:transparent;box-shadow:none;opacity:1;overflow:visible}
+.frame.kind-detail{background:color-mix(in srgb,var(--accent) 12%,var(--bg))}
+body.mode-overview .frame{opacity:1}
+.frame.is-active{opacity:1}
+.frame .title{position:absolute;left:5%;right:5%;top:42%;margin:0;text-align:center;font-weight:800;line-height:1.08;font-size:calc(var(--fh)*.12);transition:top .8s,font-size .8s}
+.frame.has-children .title{top:4%;font-size:calc(var(--fh)*.075)}
+.frame.kind-overview .title{top:2%;font-size:calc(var(--fh)*.06)}
+.frame.kind-detail .title{font-size:calc(var(--fh)*.14)}
+.frame.is-active:not(.kind-overview) .title{top:6%;font-size:calc(var(--fh)*.085)}
+.frame.has-children.is-active .title{top:4%;font-size:calc(var(--fh)*.075)}
+.frame.kind-detail.is-active .title{font-size:calc(var(--fh)*.1)}
+.frame .content{position:absolute;left:6%;right:6%;top:26%;opacity:0;transition:opacity .5s}
+.frame.is-active .content{opacity:1;transition-delay:.5s}
+.frame .content p,.frame .content li{margin:0 0 calc(var(--fh)*.02);font-size:calc(var(--fh)*.058);line-height:1.3}
+.frame .content ul{margin:0;padding-left:1.2em}
+.frame .content img{max-width:100%;max-height:calc(var(--fh)*.5)}
+.frame::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--fh)*.016);background:var(--accent)}
+.frame.kind-overview::before{display:none}
+#hud{position:fixed;left:0;right:0;bottom:0;padding:14px 22px;display:flex;align-items:center;gap:18px;font-size:15px;
+ background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 90%,transparent),transparent);z-index:5;pointer-events:none}
+#hud .dots{display:flex;gap:8px}
+#hud .dot{width:11px;height:11px;border-radius:50%;background:color-mix(in srgb,var(--fg) 25%,transparent);transition:all .4s}
+#hud .dot.on{background:var(--accent);transform:scale(1.35)}
+#hud .dot.done{background:color-mix(in srgb,var(--fg) 50%,transparent)}
+#hud .name{font-weight:600;min-width:260px}
+#hud .keys{margin-left:auto;opacity:.7}
+@media (prefers-reduced-motion:reduce){.frame,.frame .title,.frame .content{transition:none}}

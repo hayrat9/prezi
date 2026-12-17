@@ -1,0 +1,10 @@
+{
+  "name": "prezi-tools",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Экспорт и сборка зум-презентаций (навык #prezi)",
+  "dependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

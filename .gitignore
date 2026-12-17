@@ -1,0 +1,6 @@
+node_modules/
+prezi-out/
+out/
+*.cue-log.json
+raw-video/
+.DS_Store

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "exampleOnly": true,
+  "coordinateSpace": "world",
+  "overviewId": "overview",
+  "theme": {
+    "background": "#f4f3ef",
+    "foreground": "#20262e",
+    "accent": "#d85b30",
+    "fontFamily": "system-ui, sans-serif",
+    "rotation": 0
+  },
+  "nodes": [
+    {
+      "id": "overview", "parentId": null,
+      "frame": {"x": 0, "y": 0, "width": 2400, "height": 1350},
+      "title": "Демонстрационная компания", "kind": "overview"
+    },
+    {
+      "id": "expertise", "parentId": "overview",
+      "frame": {"x": 160, "y": 220, "width": 900, "height": 560},
+      "title": "Компетенции", "kind": "topic",
+      "content": [{"type": "text", "text": "Содержание из подтверждённых материалов проекта"}]
+    },
+    {
+      "id": "case", "parentId": "overview",
+      "frame": {"x": 1250, "y": 220, "width": 900, "height": 560},
+      "title": "Пример кейса", "kind": "topic"
+    },
+    {
+      "id": "case-detail", "parentId": "case",
+      "frame": {"x": 1370, "y": 370, "width": 600, "height": 330},
+      "title": "Подтверждённый результат", "kind": "detail",
+      "content": [{"type": "text", "text": "Здесь будут проверенные факты; демонстрационные цифры не заданы"}]
+    }
+  ],
+  "route": [
+    {"nodeId": "overview", "revealIndex": 0},
+    {"nodeId": "expertise", "revealIndex": 0},
+    {"nodeId": "case", "revealIndex": 0},
+    {"nodeId": "case-detail", "revealIndex": 0},
+    {"nodeId": "overview", "revealIndex": 0}
+  ]
+}

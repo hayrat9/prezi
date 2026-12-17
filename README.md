@@ -1,4 +1,4 @@
-# prezi-skill (#prezi)
+# prezi (#prezi)
 
 Навык для AI-агентов и разработчиков: презентации **в стиле Prezi** — одна масштабируемая карта с обзором, темами и маршрутом вместо линейных слайдов. Результат — **офлайн-HTML** на [impress.js](https://github.com/impress/impress.js) (библиотека лежит рядом, без CDN) плюс экспорт в **PNG, PDF и mp4**. Можно добавить **озвучку голосом автора** и синхронизировать переходы между кадрами с записью.
 
@@ -33,7 +33,7 @@
 Нужны: Node.js 20+, ffmpeg + ffprobe, python3 + Pillow, headless Chromium или Chrome.
 
 ```bash
-cp -r prezi-skill/assets ./prezi-assets && cd prezi-assets/tools
+cp -r prezi/assets ./prezi-assets && cd prezi-assets/tools
 npm install                                   # playwright-core
 
 # путь A: править ../demo/index.html, затем экспорт
